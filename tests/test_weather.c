@@ -13,6 +13,14 @@ int main(int argc, char **argv) {
     assert(!weather_parse("not json",&w));
     assert(!weather_parse("{\"current\":null}",&w));
     puts("PASS: weather parser, future-slot selection, missing fields and malformed JSON.");
+       assert(weather_low_temp(1, 14.9, 15.0) == 1);  /* 低於門檻 */
+    assert(weather_low_temp(1, 15.0, 15.0) == 1);  /* 等於門檻 */
+    assert(weather_low_temp(1, 15.1, 15.0) == 0);  /* 高於門檻 */
+    assert(weather_low_temp(1, -3.0, 15.0) == 1);  /* 零下 */
+    assert(weather_low_temp(0, 5.0, 15.0) == 0);   /* 天氣未知 */
+    assert(!weather_parse("{}", &w));
+    assert(weather_low_temp(w.valid, w.temperature, 15.0) == 0);  /* 解析失敗不能誤報 */
+    puts("PASS: low temperature alert.");
     if (argc > 1 && strcmp(argv[1],"--live") == 0) {
         curl_global_init(CURL_GLOBAL_DEFAULT);
         int ok = weather_fetch(25.0423,121.5353,&w);

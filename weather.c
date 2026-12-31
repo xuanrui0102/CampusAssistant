@@ -87,3 +87,7 @@ const char *weather_description(int code) {
     if (code >= 95) return "雷雨";
     return "其他天氣";
 }
+int weather_low_temp(int known, double temperature, double threshold) {
+    if (!known || !isfinite(temperature) || !isfinite(threshold)) return 0;
+    return temperature <= threshold;
+}
