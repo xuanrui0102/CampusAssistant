@@ -234,6 +234,12 @@ static void update(void) {
         else g_snprintf(when, sizeof when, "%d 天後", offset);
         g_snprintf(text, sizeof text, "%s\n%s %s %s–%s\n%s · 教室 %s", c->name, when,
                    days[c->day - 1], start, end, building_names[c->building], c->room);
+		char countdown[80];
+		int until_class = offset * 1440 + c->start - minute;
+
+		g_snprintf(countdown, sizeof countdown,"\n距離上課還有 %d 分鐘", until_class);
+
+		g_strlcat(text, countdown, sizeof text);
         gtk_label_set_text(GTK_LABEL(app.next), text);
         Route r;
         if (route_find(selected(app.location), c->building, covered,
