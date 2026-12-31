@@ -1,0 +1,10 @@
+campus.exe
+test_core
+test_weather
+test_core.exe
+test_weather.exe
+courses.csv
+courses_115_1.csv
+*.tmp
+*.log
+.vscode/
